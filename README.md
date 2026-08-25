@@ -41,7 +41,7 @@ Startet beide Server, bevor ihr Integrations- oder E2E-Tests ausführt:
 
 ```bash
 # Terminal 1 – Backend (läuft auf http://localhost:8080)
-cd backend
+ro
 ./mvnw spring-boot:run
 
 # Terminal 2 – Frontend (läuft auf http://localhost:3000)
