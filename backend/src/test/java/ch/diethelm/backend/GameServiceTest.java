@@ -76,6 +76,17 @@ class GameServiceTest {
         verify(gameRepository, times(1)).findById(id);
     }
 
+    @Test
+    void createGame_CallsSaveAndReturnsSavedGame() {
+        when(gameRepository.save(any(Game.class))).thenReturn(sampleGame);
+
+        Game result = gameService.createGame(sampleGame);
+
+        Assertions.assertNotNull(result);
+        Assertions.assertEquals("Test Title", result.getTitle());
+        verify(gameRepository, times(1)).save(sampleGame);
+    }
+
 
 
 }
