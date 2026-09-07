@@ -13,6 +13,13 @@ Cypress.Commands.add('visitApp', () => {
   cy.wait('@getGames');
 });
 
+
+Cypress.Commands.add('forceEmptySearchResults', () => {
+  cy.get('.search-bar__input').clear().type('minhminhminhminhminhminhminhminh');
+  cy.get('.search-bar__button').click();
+  cy.wait('@searchGames');
+});
+
 /**
  * Öffnet das "Add Game"-Formular über den Header-Button.
  */
@@ -78,6 +85,7 @@ declare global {
         releaseDate?: string;
       }): Chainable<void>;
       deleteGameByTitle(title: string): Chainable<void>;
+      forceEmptySearchResults(): Chainable<void>;
     }
   }
 }
